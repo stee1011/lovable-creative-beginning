@@ -14,34 +14,87 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need **Node.js** (with npm) and **Python 3.12+**. The UI runs at
+[http://localhost:8080](http://localhost:8080) and the Django API at
+[http://localhost:8000](http://localhost:8000). Use two terminals: one for the API, one
+for the frontend.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+Copy `.env.example` to `.env` at the repo root. Keep `VITE_USE_MOCKS=false` to talk to
+Django; set it to `true` only for browser-local fixtures.
+
+```env
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+VITE_USE_MOCKS=false
 ```
 
-## Local Django API
+### Linux / macOS
 
-The app uses Django REST Framework with SQLite for local persistence. Start the API in a
-second terminal:
+**Terminal 1 — Django API**
 
 ```sh
 cd backend
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-DJANGO_SETTINGS_MODULE=config.settings .venv/bin/python -m django migrate
-DJANGO_SETTINGS_MODULE=config.settings .venv/bin/python -m django seed_demo
-DJANGO_SETTINGS_MODULE=config.settings .venv/bin/python -m django runserver
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver 127.0.0.1:8000
 ```
 
-Then start the frontend from the repository root with `npm run dev`. The default API URL is
-`http://localhost:8000/api/v1`; override it with `VITE_API_BASE_URL` if needed. Set
-`VITE_USE_MOCKS=true` only to use browser-local mock data instead of the API.
+**Terminal 2 — frontend**
 
-The seed command creates synthetic starter records and development accounts; these are not
-Nyundo's real operational records. Each seeded account uses `DemoPass!234` (for example,
-`owner@nyundo.demo`). Replace these credentials and import verified company data before any
-production use.
+```sh
+npm install
+npm run dev
+```
+
+### Windows (PowerShell)
+
+**Terminal 1 — Django API**
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver 127.0.0.1:8000
+```
+
+If execution policy blocks the venv, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or call the interpreter
+directly without activating:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+`manage.py` also works from the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
+```
+
+**Terminal 2 — frontend**
+
+```powershell
+npm install
+npm run dev
+```
+
+If `npm install` fails with a TLS / certificate error, retry with:
+
+```powershell
+$env:NODE_OPTIONS="--use-system-ca"
+npm install
+npm run dev
+```
+
+### Demo accounts
+
+`seed_demo` creates synthetic starter records, not Nyundo's real operational data. Every
+seeded account uses password `DemoPass!234` (for example `owner@nyundo.demo`). Replace
+these credentials and import verified company data before any production use.
