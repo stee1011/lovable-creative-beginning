@@ -10,33 +10,195 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardAccountingRouteImport } from './routes/dashboard.accounting'
+import { Route as DashboardCustomersRouteImport } from './routes/dashboard.customers'
+import { Route as DashboardHrRouteImport } from './routes/dashboard.hr'
+import { Route as DashboardInventoryRouteImport } from './routes/dashboard.inventory'
+import { Route as DashboardPosRouteImport } from './routes/dashboard.pos'
+import { Route as DashboardProcurementRouteImport } from './routes/dashboard.procurement'
+import { Route as DashboardSalesRouteImport } from './routes/dashboard.sales'
+import { Route as DashboardSupportRouteImport } from './routes/dashboard.support'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardAccountingRoute = DashboardAccountingRouteImport.update({
+  id: '/accounting',
+  path: '/accounting',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCustomersRoute = DashboardCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardHrRoute = DashboardHrRouteImport.update({
+  id: '/hr',
+  path: '/hr',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardInventoryRoute = DashboardInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPosRoute = DashboardPosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardProcurementRoute = DashboardProcurementRouteImport.update({
+  id: '/procurement',
+  path: '/procurement',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSalesRoute = DashboardSalesRouteImport.update({
+  id: '/sales',
+  path: '/sales',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardSupportRoute = DashboardSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/login': typeof LoginRoute
+  '/shop': typeof ShopRoute
+  '/dashboard/accounting': typeof DashboardAccountingRoute
+  '/dashboard/customers': typeof DashboardCustomersRoute
+  '/dashboard/hr': typeof DashboardHrRoute
+  '/dashboard/inventory': typeof DashboardInventoryRoute
+  '/dashboard/pos': typeof DashboardPosRoute
+  '/dashboard/procurement': typeof DashboardProcurementRoute
+  '/dashboard/sales': typeof DashboardSalesRoute
+  '/dashboard/support': typeof DashboardSupportRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/login': typeof LoginRoute
+  '/shop': typeof ShopRoute
+  '/dashboard/accounting': typeof DashboardAccountingRoute
+  '/dashboard/customers': typeof DashboardCustomersRoute
+  '/dashboard/hr': typeof DashboardHrRoute
+  '/dashboard/inventory': typeof DashboardInventoryRoute
+  '/dashboard/pos': typeof DashboardPosRoute
+  '/dashboard/procurement': typeof DashboardProcurementRoute
+  '/dashboard/sales': typeof DashboardSalesRoute
+  '/dashboard/support': typeof DashboardSupportRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/dashboard': typeof DashboardRouteWithChildren
+  '/login': typeof LoginRoute
+  '/shop': typeof ShopRoute
+  '/dashboard/accounting': typeof DashboardAccountingRoute
+  '/dashboard/customers': typeof DashboardCustomersRoute
+  '/dashboard/hr': typeof DashboardHrRoute
+  '/dashboard/inventory': typeof DashboardInventoryRoute
+  '/dashboard/pos': typeof DashboardPosRoute
+  '/dashboard/procurement': typeof DashboardProcurementRoute
+  '/dashboard/sales': typeof DashboardSalesRoute
+  '/dashboard/support': typeof DashboardSupportRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cart'
+    | '/dashboard'
+    | '/login'
+    | '/shop'
+    | '/dashboard/accounting'
+    | '/dashboard/customers'
+    | '/dashboard/hr'
+    | '/dashboard/inventory'
+    | '/dashboard/pos'
+    | '/dashboard/procurement'
+    | '/dashboard/sales'
+    | '/dashboard/support'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cart'
+    | '/login'
+    | '/shop'
+    | '/dashboard/accounting'
+    | '/dashboard/customers'
+    | '/dashboard/hr'
+    | '/dashboard/inventory'
+    | '/dashboard/pos'
+    | '/dashboard/procurement'
+    | '/dashboard/sales'
+    | '/dashboard/support'
+    | '/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/cart'
+    | '/dashboard'
+    | '/login'
+    | '/shop'
+    | '/dashboard/accounting'
+    | '/dashboard/customers'
+    | '/dashboard/hr'
+    | '/dashboard/inventory'
+    | '/dashboard/pos'
+    | '/dashboard/procurement'
+    | '/dashboard/sales'
+    | '/dashboard/support'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CartRoute: typeof CartRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ShopRoute: typeof ShopRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +210,134 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/accounting': {
+      id: '/dashboard/accounting'
+      path: '/accounting'
+      fullPath: '/dashboard/accounting'
+      preLoaderRoute: typeof DashboardAccountingRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/customers': {
+      id: '/dashboard/customers'
+      path: '/customers'
+      fullPath: '/dashboard/customers'
+      preLoaderRoute: typeof DashboardCustomersRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/hr': {
+      id: '/dashboard/hr'
+      path: '/hr'
+      fullPath: '/dashboard/hr'
+      preLoaderRoute: typeof DashboardHrRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/inventory': {
+      id: '/dashboard/inventory'
+      path: '/inventory'
+      fullPath: '/dashboard/inventory'
+      preLoaderRoute: typeof DashboardInventoryRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/pos': {
+      id: '/dashboard/pos'
+      path: '/pos'
+      fullPath: '/dashboard/pos'
+      preLoaderRoute: typeof DashboardPosRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/procurement': {
+      id: '/dashboard/procurement'
+      path: '/procurement'
+      fullPath: '/dashboard/procurement'
+      preLoaderRoute: typeof DashboardProcurementRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/sales': {
+      id: '/dashboard/sales'
+      path: '/sales'
+      fullPath: '/dashboard/sales'
+      preLoaderRoute: typeof DashboardSalesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/support': {
+      id: '/dashboard/support'
+      path: '/support'
+      fullPath: '/dashboard/support'
+      preLoaderRoute: typeof DashboardSupportRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
+interface DashboardRouteChildren {
+  DashboardAccountingRoute: typeof DashboardAccountingRoute
+  DashboardCustomersRoute: typeof DashboardCustomersRoute
+  DashboardHrRoute: typeof DashboardHrRoute
+  DashboardInventoryRoute: typeof DashboardInventoryRoute
+  DashboardPosRoute: typeof DashboardPosRoute
+  DashboardProcurementRoute: typeof DashboardProcurementRoute
+  DashboardSalesRoute: typeof DashboardSalesRoute
+  DashboardSupportRoute: typeof DashboardSupportRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardAccountingRoute: DashboardAccountingRoute,
+  DashboardCustomersRoute: DashboardCustomersRoute,
+  DashboardHrRoute: DashboardHrRoute,
+  DashboardInventoryRoute: DashboardInventoryRoute,
+  DashboardPosRoute: DashboardPosRoute,
+  DashboardProcurementRoute: DashboardProcurementRoute,
+  DashboardSalesRoute: DashboardSalesRoute,
+  DashboardSupportRoute: DashboardSupportRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CartRoute: CartRoute,
+  DashboardRoute: DashboardRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ShopRoute: ShopRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
