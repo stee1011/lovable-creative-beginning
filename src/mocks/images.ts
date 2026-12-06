@@ -11,6 +11,12 @@ import type { ImageKey } from "@/types";
 
 export const heroImage = hero.url;
 export const productImages: Record<ImageKey, string> = {
-  power: power.url, hand: hand.url, building: building.url, plumbing: plumbing.url,
-  electrical: electrical.url, paint: paint.url, roofing: roofing.url, fasteners: fasteners.url,
+  power: power.url,
+  hand: hand.url,
+  building: building.url,
+  plumbing: plumbing.url,
+  electrical: electrical.url,
+  paint: paint.url,
+  roofing: roofing.url,
+  fasteners: fasteners.url,
 };

@@ -15,7 +15,11 @@ export const ordersApi = {
   list: (): Promise<ApiListResponse<Order>> =>
     USE_MOCKS ? mockDelay({ data: ordersMock, total: ordersMock.length }) : http("/orders"),
   create: (body: Omit<Order, "id">): Promise<{ data: Order }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as Order }) : http("/orders", { method: "POST", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as Order })
+      : http("/orders", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: Partial<Order>): Promise<{ data: Partial<Order> }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id } }) : http("/orders/" + id, { method: "PATCH", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id } })
+      : http("/orders/" + id, { method: "PATCH", body: JSON.stringify(body) }),
 };

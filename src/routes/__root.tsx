@@ -84,13 +84,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Nyundo Ltd — Hardware & Building Supplies" },
-      { name: "description", content: "Nyundo Ltd hardware store and business management demo: shop tools and building materials, plus POS, inventory and accounting dashboards." },
+      {
+        name: "description",
+        content:
+          "Nyundo Ltd hardware store and business management demo: shop tools and building materials, plus POS, inventory and accounting dashboards.",
+      },
       { name: "author", content: "Nyundo Ltd" },
       { property: "og:title", content: "Nyundo Ltd — Hardware & Building Supplies" },
-      { property: "og:description", content: "Nyundo Ltd hardware store and business management demo: shop tools and building materials, plus POS, inventory and accounting dashboards." },
+      {
+        property: "og:description",
+        content:
+          "Nyundo Ltd hardware store and business management demo: shop tools and building materials, plus POS, inventory and accounting dashboards.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -99,7 +107,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,

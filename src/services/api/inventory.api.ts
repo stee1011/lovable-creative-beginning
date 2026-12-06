@@ -13,9 +13,18 @@ import { USE_MOCKS, http, mockDelay } from "./client";
 
 export const inventoryApi = {
   list: (): Promise<ApiListResponse<InventoryMovement>> =>
-    USE_MOCKS ? mockDelay({ data: movementsMock, total: movementsMock.length }) : http("/inventory/movements"),
+    USE_MOCKS
+      ? mockDelay({ data: movementsMock, total: movementsMock.length })
+      : http("/inventory/movements"),
   create: (body: Omit<InventoryMovement, "id">): Promise<{ data: InventoryMovement }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as InventoryMovement }) : http("/inventory/movements", { method: "POST", body: JSON.stringify(body) }),
-  update: (id: string, body: Partial<InventoryMovement>): Promise<{ data: Partial<InventoryMovement> }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id } }) : http("/inventory/movements/" + id, { method: "PATCH", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as InventoryMovement })
+      : http("/inventory/movements", { method: "POST", body: JSON.stringify(body) }),
+  update: (
+    id: string,
+    body: Partial<InventoryMovement>,
+  ): Promise<{ data: Partial<InventoryMovement> }> =>
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id } })
+      : http("/inventory/movements/" + id, { method: "PATCH", body: JSON.stringify(body) }),
 };

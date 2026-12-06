@@ -13,9 +13,15 @@ import { USE_MOCKS, http, mockDelay } from "./client";
 
 export const accountingApi = {
   list: (): Promise<ApiListResponse<LedgerEntry>> =>
-    USE_MOCKS ? mockDelay({ data: ledgerMock, total: ledgerMock.length }) : http("/accounting/journal"),
+    USE_MOCKS
+      ? mockDelay({ data: ledgerMock, total: ledgerMock.length })
+      : http("/accounting/journal"),
   create: (body: Omit<LedgerEntry, "id">): Promise<{ data: LedgerEntry }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as LedgerEntry }) : http("/accounting/journal", { method: "POST", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as LedgerEntry })
+      : http("/accounting/journal", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: Partial<LedgerEntry>): Promise<{ data: Partial<LedgerEntry> }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id } }) : http("/accounting/journal/" + id, { method: "PATCH", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id } })
+      : http("/accounting/journal/" + id, { method: "PATCH", body: JSON.stringify(body) }),
 };

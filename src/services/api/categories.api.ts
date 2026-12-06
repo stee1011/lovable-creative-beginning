@@ -13,9 +13,15 @@ import { USE_MOCKS, http, mockDelay } from "./client";
 
 export const categoriesApi = {
   list: (): Promise<ApiListResponse<Category>> =>
-    USE_MOCKS ? mockDelay({ data: categoriesMock, total: categoriesMock.length }) : http("/categories"),
+    USE_MOCKS
+      ? mockDelay({ data: categoriesMock, total: categoriesMock.length })
+      : http("/categories"),
   create: (body: Omit<Category, "id">): Promise<{ data: Category }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as Category }) : http("/categories", { method: "POST", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as Category })
+      : http("/categories", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: Partial<Category>): Promise<{ data: Partial<Category> }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id } }) : http("/categories/" + id, { method: "PATCH", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id } })
+      : http("/categories/" + id, { method: "PATCH", body: JSON.stringify(body) }),
 };

@@ -5,4 +5,8 @@
  * GET /reports/stock-valuation              -> { costValue, retailValue, lowStockCount }
  * In demo mode these are computed in the browser from the demo store (see src/store/selectors.ts).
  */
-export const reportsEndpoints = { salesSummary: "/reports/sales-summary", profitLoss: "/reports/profit-loss", stockValuation: "/reports/stock-valuation" } as const;
+export const reportsEndpoints = {
+  salesSummary: "/reports/sales-summary",
+  profitLoss: "/reports/profit-loss",
+  stockValuation: "/reports/stock-valuation",
+} as const;

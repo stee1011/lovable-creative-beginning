@@ -5,7 +5,15 @@
  */
 import { USE_MOCKS, http, mockDelay } from "./client";
 export const paymentsApi = {
-  mpesaStkPush: (phone: string, amount: number, reference: string): Promise<{ checkoutRequestId: string; demo: true }> =>
-    USE_MOCKS ? mockDelay({ checkoutRequestId: `DEMO-${reference}`, demo: true as const }, 600)
-      : http("/payments/mpesa/stk-push", { method: "POST", body: JSON.stringify({ phone, amount, reference }) }),
+  mpesaStkPush: (
+    phone: string,
+    amount: number,
+    reference: string,
+  ): Promise<{ checkoutRequestId: string; demo: true }> =>
+    USE_MOCKS
+      ? mockDelay({ checkoutRequestId: `DEMO-${reference}`, demo: true as const }, 600)
+      : http("/payments/mpesa/stk-push", {
+          method: "POST",
+          body: JSON.stringify({ phone, amount, reference }),
+        }),
 };

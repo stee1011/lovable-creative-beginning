@@ -15,7 +15,11 @@ export const expensesApi = {
   list: (): Promise<ApiListResponse<Expense>> =>
     USE_MOCKS ? mockDelay({ data: expensesMock, total: expensesMock.length }) : http("/expenses"),
   create: (body: Omit<Expense, "id">): Promise<{ data: Expense }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as Expense }) : http("/expenses", { method: "POST", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id: "mock-" + Date.now() } as Expense })
+      : http("/expenses", { method: "POST", body: JSON.stringify(body) }),
   update: (id: string, body: Partial<Expense>): Promise<{ data: Partial<Expense> }> =>
-    USE_MOCKS ? mockDelay({ data: { ...body, id } }) : http("/expenses/" + id, { method: "PATCH", body: JSON.stringify(body) }),
+    USE_MOCKS
+      ? mockDelay({ data: { ...body, id } })
+      : http("/expenses/" + id, { method: "PATCH", body: JSON.stringify(body) }),
 };

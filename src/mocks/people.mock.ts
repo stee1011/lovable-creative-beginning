@@ -1,21 +1,117 @@
 import type { Customer, DemoUser, Employee, Supplier } from "@/types";
 
 export const demoUsers: DemoUser[] = [
-  { id: "u1", name: "Wanjiru Kamau", email: "owner@nyundo.demo", role: "owner", branch: "All branches", avatar: "WK" },
-  { id: "u2", name: "Brian Otieno", email: "admin@nyundo.demo", role: "admin", branch: "Nairobi HQ", avatar: "BO" },
-  { id: "u3", name: "Grace Mutua", email: "accounts@nyundo.demo", role: "accountant", branch: "Nairobi HQ", avatar: "GM" },
-  { id: "u4", name: "Kevin Mwangi", email: "cashier@nyundo.demo", role: "cashier", branch: "Nairobi HQ", avatar: "KM" },
-  { id: "u5", name: "Hassan Ali", email: "store@nyundo.demo", role: "storekeeper", branch: "Nairobi HQ", avatar: "HA" },
-  { id: "u6", name: "Faith Njeri", email: "procurement@nyundo.demo", role: "procurement", branch: "Nairobi HQ", avatar: "FN" },
-  { id: "u7", name: "Mercy Wambui", email: "hr@nyundo.demo", role: "hr", branch: "Nairobi HQ", avatar: "MW" },
-  { id: "u8", name: "Dennis Kiprop", email: "sales@nyundo.demo", role: "sales", branch: "Nakuru", avatar: "DK" },
-  { id: "u9", name: "Peter Ochieng", email: "branch@nyundo.demo", role: "branch_manager", branch: "Thika", avatar: "PO" },
-  { id: "u10", name: "Aisha Mohamed", email: "support@nyundo.demo", role: "support", branch: "Nairobi HQ", avatar: "AM" },
+  {
+    id: "u1",
+    name: "Wanjiru Kamau",
+    email: "owner@nyundo.demo",
+    role: "owner",
+    branch: "All branches",
+    avatar: "WK",
+  },
+  {
+    id: "u2",
+    name: "Brian Otieno",
+    email: "admin@nyundo.demo",
+    role: "admin",
+    branch: "Nairobi HQ",
+    avatar: "BO",
+  },
+  {
+    id: "u3",
+    name: "Grace Mutua",
+    email: "accounts@nyundo.demo",
+    role: "accountant",
+    branch: "Nairobi HQ",
+    avatar: "GM",
+  },
+  {
+    id: "u4",
+    name: "Kevin Mwangi",
+    email: "cashier@nyundo.demo",
+    role: "cashier",
+    branch: "Nairobi HQ",
+    avatar: "KM",
+  },
+  {
+    id: "u5",
+    name: "Hassan Ali",
+    email: "store@nyundo.demo",
+    role: "storekeeper",
+    branch: "Nairobi HQ",
+    avatar: "HA",
+  },
+  {
+    id: "u6",
+    name: "Faith Njeri",
+    email: "procurement@nyundo.demo",
+    role: "procurement",
+    branch: "Nairobi HQ",
+    avatar: "FN",
+  },
+  {
+    id: "u7",
+    name: "Mercy Wambui",
+    email: "hr@nyundo.demo",
+    role: "hr",
+    branch: "Nairobi HQ",
+    avatar: "MW",
+  },
+  {
+    id: "u8",
+    name: "Dennis Kiprop",
+    email: "sales@nyundo.demo",
+    role: "sales",
+    branch: "Nakuru",
+    avatar: "DK",
+  },
+  {
+    id: "u9",
+    name: "Peter Ochieng",
+    email: "branch@nyundo.demo",
+    role: "branch_manager",
+    branch: "Thika",
+    avatar: "PO",
+  },
+  {
+    id: "u10",
+    name: "Aisha Mohamed",
+    email: "support@nyundo.demo",
+    role: "support",
+    branch: "Nairobi HQ",
+    avatar: "AM",
+  },
+  {
+    id: "u11",
+    name: "Esther Akinyi",
+    email: "dispatch@nyundo.demo",
+    role: "dispatcher",
+    branch: "Nairobi HQ",
+    avatar: "EA",
+  },
+  {
+    id: "u12",
+    name: "Collins Barasa",
+    email: "driver@nyundo.demo",
+    role: "driver",
+    branch: "Nakuru",
+    avatar: "CB",
+  },
 ];
 
 export const roleLabels: Record<DemoUser["role"], string> = {
-  owner: "Owner", admin: "Admin", accountant: "Accountant", cashier: "Cashier", storekeeper: "Storekeeper",
-  procurement: "Procurement Officer", hr: "HR Manager", sales: "Sales Representative", branch_manager: "Branch Manager", support: "Customer Support",
+  owner: "Owner",
+  admin: "Admin",
+  accountant: "Accountant",
+  cashier: "Cashier",
+  storekeeper: "Storekeeper",
+  procurement: "Procurement Officer",
+  hr: "HR Manager",
+  sales: "Sales Representative",
+  branch_manager: "Branch Manager",
+  support: "Customer Support",
+  dispatcher: "Dispatcher",
+  driver: "Driver",
 };
 
 const cust: [string, Customer["type"], string, number, number][] = [
@@ -32,12 +128,22 @@ const cust: [string, Customer["type"], string, number, number][] = [
   ["Kilimani Interiors", "Contractor", "Nairobi", 27500, 640000],
   ["Machakos Self-Builders Group", "Retail", "Machakos", 0, 118000],
 ];
-export const customersMock: Customer[] = cust.map(([name, type, county, balance, totalSpent], i) => ({
-  id: `cus-${String(i + 1).padStart(3, "0")}`, name, type, county, balance, totalSpent,
-  phone: `07${String(12345678 + i * 1371917).slice(0, 8)}`,
-  email: `${name.toLowerCase().replace(/[^a-z]+/g, ".").replace(/\.$/, "")}@example.co.ke`,
-  joined: new Date(Date.UTC(2023 + (i % 3), (i * 5) % 12, 3 + i)).toISOString(),
-}));
+export const customersMock: Customer[] = cust.map(
+  ([name, type, county, balance, totalSpent], i) => ({
+    id: `cus-${String(i + 1).padStart(3, "0")}`,
+    name,
+    type,
+    county,
+    balance,
+    totalSpent,
+    phone: `07${String(12345678 + i * 1371917).slice(0, 8)}`,
+    email: `${name
+      .toLowerCase()
+      .replace(/[^a-z]+/g, ".")
+      .replace(/\.$/, "")}@example.co.ke`,
+    joined: new Date(Date.UTC(2023 + (i % 3), (i * 5) % 12, 3 + i)).toISOString(),
+  }),
+);
 
 export const suppliersMock: Supplier[] = [
   ["Bamburi Cement PLC", "Joseph Kariuki", "Building Materials", 420000, 4.8, 3],
@@ -49,8 +155,13 @@ export const suppliersMock: Supplier[] = [
   ["Tool Masters Importers", "Li Wei", "Power & Hand Tools", 238000, 4.2, 14],
   ["Tononoka Steel", "Fatuma Said", "Fasteners", 15000, 4.5, 3],
 ].map(([name, contact, category, balance, rating, leadDays], i) => ({
-  id: `sup-${String(i + 1).padStart(3, "0")}`, name: String(name), contact: String(contact), category: String(category),
-  balance: Number(balance), rating: Number(rating), leadDays: Number(leadDays),
+  id: `sup-${String(i + 1).padStart(3, "0")}`,
+  name: String(name),
+  contact: String(contact),
+  category: String(category),
+  balance: Number(balance),
+  rating: Number(rating),
+  leadDays: Number(leadDays),
   phone: `0722 ${String(400100 + i * 1117).slice(0, 3)} ${String(400100 + i * 1117).slice(3)}`,
   email: `orders@${String(name).toLowerCase().split(" ")[0]}.co.ke`,
 }));
@@ -71,9 +182,17 @@ const emp: [string, string, string, number, Employee["status"], string][] = [
   ["Ruth Jeptoo", "Sales Representative", "Sales", 70000, "Active", "Nairobi HQ"],
   ["Paul Kamande", "Warehouse Assistant", "Warehouse", 38000, "Active", "Thika"],
 ];
-export const employeesMock: Employee[] = emp.map(([name, title, department, salary, status, branch], i) => ({
-  id: `emp-${String(i + 1).padStart(3, "0")}`, name, title, department, salary, status, branch,
-  phone: `07${String(20000000 + i * 3713917).slice(0, 8)}`,
-  email: `${name.toLowerCase().replace(" ", ".")}@nyundo.demo`,
-  joined: new Date(Date.UTC(2019 + (i % 6), (i * 3) % 12, 10)).toISOString(),
-}));
+export const employeesMock: Employee[] = emp.map(
+  ([name, title, department, salary, status, branch], i) => ({
+    id: `emp-${String(i + 1).padStart(3, "0")}`,
+    name,
+    title,
+    department,
+    salary,
+    status,
+    branch,
+    phone: `07${String(20000000 + i * 3713917).slice(0, 8)}`,
+    email: `${name.toLowerCase().replace(" ", ".")}@nyundo.demo`,
+    joined: new Date(Date.UTC(2019 + (i % 6), (i * 3) % 12, 10)).toISOString(),
+  }),
+);

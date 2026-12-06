@@ -13,7 +13,12 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-2">
       <LogoMark />
-      <span className={cn("font-display text-lg font-bold tracking-tight", light ? "text-sidebar-accent-foreground" : "text-foreground")}>
+      <span
+        className={cn(
+          "font-display text-lg font-bold tracking-tight",
+          light ? "text-sidebar-accent-foreground" : "text-foreground",
+        )}
+      >
         Nyundo<span className="text-primary">.</span>
       </span>
     </Link>
