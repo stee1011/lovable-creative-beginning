@@ -103,6 +103,7 @@ const rows: Row[] = [
   ["Double Switched Socket 13A", "Schneider", "cat-electrical", 650, 380, 190, 50, "pc", 4.6],
   ["MCB Circuit Breaker 20A", "Hager", "cat-electrical", 1100, 700, 64, 20, "pc", 4.5],
   ["LED Bulb 12W B22 (Pack of 4)", "Philips", "cat-electrical", 1200, 760, 7, 30, "pack", 4.4],
+  ["Single Nail", "Generic", "cat-fasteners", 1, 0.5, 1000, 100, "pc", 4.5, true],
   ["Silk Vinyl Emulsion 20L", "Crown Paints", "cat-paint", 9200, 7100, 33, 12, "tin", 4.8, true],
   ["Gloss Enamel 4L", "Basco", "cat-paint", 2900, 2050, 48, 15, "tin", 4.5],
   ['Paint Roller 9" with Tray', "Harris", "cat-paint", 850, 480, 70, 20, "set", 4.3],

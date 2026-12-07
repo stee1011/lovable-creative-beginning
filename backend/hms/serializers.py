@@ -9,6 +9,7 @@ from .models import (
     Expense,
     InventoryMovement,
     LedgerEntry,
+    MpesaTransaction,
     Order,
     OrderItem,
     Product,
@@ -64,6 +65,28 @@ class ProductSerializer(WritableIDModelSerializer):
             "featured",
             "tax_code",
             "barcode",
+        ]
+
+
+class PublicProductSerializer(serializers.ModelSerializer):
+    categoryId = serializers.CharField(source="category_id")
+    imageKey = serializers.CharField(source="image_key")
+
+    class Meta:
+        model = Product
+        fields = [
+            "id",
+            "sku",
+            "name",
+            "brand",
+            "categoryId",
+            "price",
+            "stock",
+            "unit",
+            "imageKey",
+            "rating",
+            "description",
+            "featured",
         ]
 
 
@@ -338,3 +361,32 @@ class DemoAccountSerializer(serializers.ModelSerializer):
 
     def get_name(self, profile):
         return profile.user.get_full_name() or profile.user.username
+
+
+class MpesaTransactionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MpesaTransaction
+        fields = [
+            "id",
+            "date",
+            "phone",
+            "amount",
+            "checkoutRequestId",
+            "merchantRequestId",
+            "status",
+            "resultCode",
+            "resultDesc",
+            "mpesaReceiptNumber",
+            "transactionDate",
+        ]
+        read_only_fields = fields
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data["checkoutRequestId"] = data.pop("checkout_request_id")
+        data["merchantRequestId"] = data.pop("merchant_request_id")
+        data["resultCode"] = data.pop("result_code")
+        data["resultDesc"] = data.pop("result_desc")
+        data["mpesaReceiptNumber"] = data.pop("mpesa_receipt_number")
+        data["transactionDate"] = data.pop("transaction_date")
+        return data

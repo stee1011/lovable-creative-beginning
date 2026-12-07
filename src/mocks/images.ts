@@ -1,4 +1,3 @@
-import hero from "@/assets/hero.jpg.asset.json";
 import power from "@/assets/power.jpg.asset.json";
 import hand from "@/assets/hand.jpg.asset.json";
 import building from "@/assets/building.jpg.asset.json";
@@ -9,7 +8,6 @@ import roofing from "@/assets/roofing.jpg.asset.json";
 import fasteners from "@/assets/fasteners.jpg.asset.json";
 import type { ImageKey } from "@/types";
 
-export const heroImage = hero.url;
 export const productImages: Record<ImageKey, string> = {
   power: power.url,
   hand: hand.url,

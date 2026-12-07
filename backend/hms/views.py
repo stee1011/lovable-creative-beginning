@@ -7,6 +7,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from .mpesa import MpesaClient, MpesaError
+
 from .models import (
     Category,
     Customer,
@@ -15,6 +17,7 @@ from .models import (
     Expense,
     InventoryMovement,
     LedgerEntry,
+    MpesaTransaction,
     Order,
     OrderItem,
     Product,
@@ -38,8 +41,10 @@ from .serializers import (
     InventoryMovementSerializer,
     LedgerEntrySerializer,
     LoginSerializer,
+    MpesaTransactionSerializer,
     OrderSerializer,
     ProductSerializer,
+    PublicProductSerializer,
     PurchaseOrderSerializer,
     QuotationSerializer,
     SaleSerializer,
@@ -87,6 +92,22 @@ class LoginView(APIView):
                 "token": str(refresh.access_token),
                 "refresh": str(refresh),
                 "user": UserProfileSerializer(user.hms_profile).data,
+            }
+        )
+
+
+class PublicCatalogView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        return Response(
+            {
+                "categories": CategorySerializer(Category.objects.order_by("name"), many=True).data,
+                "products": PublicProductSerializer(
+                    Product.objects.select_related("category").order_by("name"),
+                    many=True,
+                ).data,
             }
         )
 
@@ -395,3 +416,143 @@ class DeliveryNoteViewSet(ContractModelViewSet):
         note.status = "Delivered"
         note.save(update_fields=["recipient", "recipient_phone", "signature_name", "status", "updated_at"])
         return Response({"data": self.get_serializer(note).data})
+
+
+class MpesaSTKPushView(APIView):
+    """Initiate an M-Pesa Daraja STK Push (Lipa Na M-Pesa Online).
+
+    POST body: { phone, amount }
+    The customer receives an STK push prompt on their phone to enter their M-Pesa PIN.
+    """
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        """Poll for the result of an STK Push.
+
+        Query param: ?checkoutRequestId=...
+        """
+        checkout_request_id = request.query_params.get("checkoutRequestId")
+        if not checkout_request_id:
+            return Response(
+                {"detail": "checkoutRequestId is required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        tx = (
+            MpesaTransaction.objects.filter(checkout_request_id=checkout_request_id)
+            .order_by("-date")
+            .first()
+        )
+        if not tx:
+            return Response(
+                {"detail": "Transaction not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        return Response({"data": MpesaTransactionSerializer(tx).data})
+
+    def post(self, request):
+        phone = request.data.get("phone")
+        amount = request.data.get("amount")
+        reference = request.data.get("reference", "NYUNDO")
+        desc = request.data.get("description", "Hardware purchase")
+
+        if not phone or not amount:
+            return Response(
+                {"detail": "Phone and amount are required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        try:
+            amount = int(amount)
+        except (TypeError, ValueError):
+            return Response(
+                {"detail": "Amount must be a whole number."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        client = MpesaClient()
+        try:
+            result = client.stk_push(
+                phone=phone,
+                amount=amount,
+                account_reference=reference,
+                transaction_desc=desc,
+            )
+        except MpesaError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_502_BAD_GATEWAY)
+
+        checkout_request_id = result.get("CheckoutRequestID", "")
+        merchant_request_id = result.get("MerchantRequestID", "")
+
+        MpesaTransaction.objects.create(
+            phone=client._normalize_phone(phone),
+            amount=amount,
+            checkout_request_id=checkout_request_id,
+            merchant_request_id=merchant_request_id,
+            status="Pending",
+            result_desc=result.get("ResponseDescription", ""),
+        )
+
+        return Response(
+            {
+                "data": {
+                    "checkoutRequestId": checkout_request_id,
+                    "merchantRequestId": merchant_request_id,
+                    "customerMessage": result.get("CustomerMessage", ""),
+                    "responseCode": result.get("ResponseCode", ""),
+                }
+            }
+        )
+
+
+class MpesaCallbackView(APIView):
+    """Receive STK Push result callbacks from M-Pesa Daraja.
+
+    POST body: the Daraja callback JSON.
+    Register this URL (e.g. https://yourdomain/api/v1/mpesa/callback) as your
+    Confirmation/Validation URL in the Daraja developer portal.
+    """
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        payload = request.data
+        stk_callback = payload.get("Body", {}).get("stkCallback", {})
+        checkout_request_id = stk_callback.get("CheckoutRequestID", "")
+        merchant_request_id = stk_callback.get("MerchantRequestID", "")
+        result_code = stk_callback.get("ResultCode")
+        result_desc = stk_callback.get("ResultDesc", "")
+
+        # Update the matching transaction.
+        tx = (
+            MpesaTransaction.objects.filter(checkout_request_id=checkout_request_id)
+            .order_by("-date")
+            .first()
+        )
+        if tx:
+            import json
+
+            tx.callback_payload = json.dumps(payload)[:5000]
+            tx.result_code = str(result_code) if result_code is not None else ""
+            tx.result_desc = result_desc
+            if str(result_code) == "0":
+                tx.status = "Success"
+                items = stk_callback.get("CallbackMetadata", {}).get("Item", [])
+                meta = {it.get("Name"): it.get("Value") for it in items}
+                tx.mpesa_receipt_number = meta.get("MpesaReceiptNumber", "")
+                # Transaction date comes back as e.g. 20240101000000
+                tx_date = meta.get("TransactionDate")
+                if tx_date:
+                    from datetime import datetime
+
+                    try:
+                        tx.transaction_date = datetime.strptime(str(tx_date), "%Y%m%d%H%M%S")
+                    except ValueError:
+                        pass
+            else:
+                tx.status = "Failed"
+            tx.save(update_fields=["callback_payload", "result_code", "result_desc", "status", "mpesa_receipt_number", "transaction_date"])
+
+        # Always acknowledge so Daraja stops retrying.
+        return Response({"ResultCode": 0, "ResultDesc": "Accepted"})

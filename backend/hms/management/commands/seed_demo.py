@@ -58,6 +58,7 @@ PRODUCTS = [
     ("NYD-ROO-1025", "Box Profile Sheet G28 3m Maroon", "Mabati Rolling Mills", "cat-roofing", 1450, 1050, 380, 100, "sheet", "roofing", 4.8, True),
     ("NYD-ROO-1026", "Ridge Cap 2m", "Mabati Rolling Mills", "cat-roofing", 850, 580, 68, 20, "pc", "roofing", 4.4, False),
     ("NYD-FAS-1029", "Common Nails 3 inch (1kg)", "Tononoka Steel", "cat-fasteners", 320, 220, 92, 30, "kg", "fasteners", 4.4, False),
+    ("NYD-FAS-1030", "Single Nail", "Generic", "cat-fasteners", 1, 0.5, 1000, 100, "pc", "fasteners", 4.5, True),
 ]
 CUSTOMERS = [
     ("cus-001", "Mwangi Builders Ltd", "Contractor", "Nairobi", "0712345678", "accounts@mwangi-builders.co.ke", 145000, 2840000),

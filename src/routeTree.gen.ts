@@ -18,6 +18,7 @@ import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardAccountingRouteImport } from './routes/dashboard.accounting'
 import { Route as DashboardCustomersRouteImport } from './routes/dashboard.customers'
 import { Route as DashboardDeliveryRouteImport } from './routes/dashboard.delivery'
+import { Route as DashboardEtimsRouteImport } from './routes/dashboard.etims'
 import { Route as DashboardHrRouteImport } from './routes/dashboard.hr'
 import { Route as DashboardInventoryRouteImport } from './routes/dashboard.inventory'
 import { Route as DashboardPosRouteImport } from './routes/dashboard.pos'
@@ -70,6 +71,11 @@ const DashboardDeliveryRoute = DashboardDeliveryRouteImport.update({
   path: '/delivery',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardEtimsRoute = DashboardEtimsRouteImport.update({
+  id: '/etims',
+  path: '/etims',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardHrRoute = DashboardHrRouteImport.update({
   id: '/hr',
   path: '/hr',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/accounting': typeof DashboardAccountingRoute
   '/dashboard/customers': typeof DashboardCustomersRoute
   '/dashboard/delivery': typeof DashboardDeliveryRoute
+  '/dashboard/etims': typeof DashboardEtimsRoute
   '/dashboard/hr': typeof DashboardHrRoute
   '/dashboard/inventory': typeof DashboardInventoryRoute
   '/dashboard/pos': typeof DashboardPosRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/dashboard/accounting': typeof DashboardAccountingRoute
   '/dashboard/customers': typeof DashboardCustomersRoute
   '/dashboard/delivery': typeof DashboardDeliveryRoute
+  '/dashboard/etims': typeof DashboardEtimsRoute
   '/dashboard/hr': typeof DashboardHrRoute
   '/dashboard/inventory': typeof DashboardInventoryRoute
   '/dashboard/pos': typeof DashboardPosRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/dashboard/accounting': typeof DashboardAccountingRoute
   '/dashboard/customers': typeof DashboardCustomersRoute
   '/dashboard/delivery': typeof DashboardDeliveryRoute
+  '/dashboard/etims': typeof DashboardEtimsRoute
   '/dashboard/hr': typeof DashboardHrRoute
   '/dashboard/inventory': typeof DashboardInventoryRoute
   '/dashboard/pos': typeof DashboardPosRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/dashboard/accounting'
     | '/dashboard/customers'
     | '/dashboard/delivery'
+    | '/dashboard/etims'
     | '/dashboard/hr'
     | '/dashboard/inventory'
     | '/dashboard/pos'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/dashboard/accounting'
     | '/dashboard/customers'
     | '/dashboard/delivery'
+    | '/dashboard/etims'
     | '/dashboard/hr'
     | '/dashboard/inventory'
     | '/dashboard/pos'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/dashboard/accounting'
     | '/dashboard/customers'
     | '/dashboard/delivery'
+    | '/dashboard/etims'
     | '/dashboard/hr'
     | '/dashboard/inventory'
     | '/dashboard/pos'
@@ -278,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDeliveryRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/etims': {
+      id: '/dashboard/etims'
+      path: '/etims'
+      fullPath: '/dashboard/etims'
+      preLoaderRoute: typeof DashboardEtimsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/hr': {
       id: '/dashboard/hr'
       path: '/hr'
@@ -327,6 +346,7 @@ interface DashboardRouteChildren {
   DashboardAccountingRoute: typeof DashboardAccountingRoute
   DashboardCustomersRoute: typeof DashboardCustomersRoute
   DashboardDeliveryRoute: typeof DashboardDeliveryRoute
+  DashboardEtimsRoute: typeof DashboardEtimsRoute
   DashboardHrRoute: typeof DashboardHrRoute
   DashboardInventoryRoute: typeof DashboardInventoryRoute
   DashboardPosRoute: typeof DashboardPosRoute
@@ -340,6 +360,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAccountingRoute: DashboardAccountingRoute,
   DashboardCustomersRoute: DashboardCustomersRoute,
   DashboardDeliveryRoute: DashboardDeliveryRoute,
+  DashboardEtimsRoute: DashboardEtimsRoute,
   DashboardHrRoute: DashboardHrRoute,
   DashboardInventoryRoute: DashboardInventoryRoute,
   DashboardPosRoute: DashboardPosRoute,

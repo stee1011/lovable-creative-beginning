@@ -36,8 +36,14 @@ export interface BootstrapData {
   deliveries: DeliveryNote[];
 }
 
+export type PublicCatalogData = {
+  categories: Category[];
+  products: Omit<Product, "cost" | "reorderLevel">[];
+};
+
 export const bootstrapApi = {
   load: (): Promise<BootstrapData> => http("/bootstrap"),
+  loadCatalog: (): Promise<PublicCatalogData> => http("/catalog"),
   listDemoAccounts: (): Promise<Omit<DemoUser, "id">[]> => http("/auth/accounts"),
   login: (email: string, password: string) =>
     http<{ token: string; refresh: string; user: DemoUser }>("/auth/login", {

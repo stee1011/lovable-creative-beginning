@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Lock, Mail, ShieldAlert } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, ShieldAlert } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Logo } from "@/components/shared/Logo";
@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { demoUsers, roleLabels } from "@/mocks/people.mock";
-import { heroImage } from "@/mocks/images";
 import { homeFor } from "@/modules/access";
 import { useDemo } from "@/store/demo-store";
 import { USE_MOCKS } from "@/services/api/client";
@@ -32,6 +31,7 @@ function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -51,7 +51,10 @@ function Login() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden lg:block">
-        <img src={heroImage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-primary via-slate-900 to-slate-950"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/90" />
         <div className="relative flex h-full flex-col justify-end p-12 text-white">
           <h2 className="max-w-md text-4xl font-bold tracking-tight">
@@ -131,13 +134,25 @@ function Login() {
                     <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       id="login-password"
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
-                      className="pl-9"
+                      className="pl-9 pr-10"
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
                       required
                     />
+                    <button
+                      type="button"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
                   </div>
                 </div>
                 <Button type="submit" disabled={submitting}>

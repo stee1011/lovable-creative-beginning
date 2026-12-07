@@ -22,4 +22,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/dashboard/delivery");
   });
+
+  it("matches the eTIMS sandbox dashboard route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/dashboard/etims");
+
+    expect(matches.at(-1)?.routeId).toBe("/dashboard/etims");
+  });
 });

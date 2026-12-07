@@ -322,3 +322,30 @@ class DeliveryNote(models.Model):
     recipient_phone = models.CharField(max_length=30, blank=True)
     signature_name = models.CharField(max_length=160, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class MpesaTransaction(models.Model):
+    STATUS_CHOICES = [
+        ("Pending", "Pending"),
+        ("Success", "Success"),
+        ("Failed", "Failed"),
+        ("Cancelled", "Cancelled"),
+    ]
+    id = models.CharField(max_length=64, primary_key=True, default=new_id)
+    date = models.DateTimeField(auto_now_add=True)
+    phone = models.CharField(max_length=30)
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    checkout_request_id = models.CharField(max_length=100, blank=True)
+    merchant_request_id = models.CharField(max_length=100, blank=True)
+    status = models.CharField(max_length=16, choices=STATUS_CHOICES, default="Pending")
+    result_code = models.CharField(max_length=16, blank=True)
+    result_desc = models.TextField(blank=True)
+    mpesa_receipt_number = models.CharField(max_length=64, blank=True)
+    transaction_date = models.DateTimeField(null=True, blank=True)
+    callback_payload = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["-date"]
+
+    def __str__(self):
+        return f"{self.phone} — {self.amount} — {self.status}"

@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, Building2, Truck, Wallet } from "lucide-react";
 import { StoreLayout } from "@/components/layout/StoreLayout";
 import { ProductCard } from "@/components/shared/ProductCard";
 import { Button } from "@/components/ui/button";
-import { heroImage, productImages } from "@/mocks/images";
+import { productImages } from "@/mocks/images";
 import { useDemo } from "@/store/demo-store";
 
 export const Route = createFileRoute("/")({
@@ -33,13 +33,9 @@ function Home() {
   return (
     <StoreLayout>
       <section className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-secondary md:min-h-[42rem]">
-        <img
-          src={heroImage}
-          alt="Nyundo hardware warehouse"
-          fetchPriority="high"
-          width={1792}
-          height={1008}
-          className="absolute inset-0 -z-10 h-full w-full object-cover text-transparent"
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-br from-primary via-primary/90 to-slate-950"
         />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
         <div className="mx-auto w-full max-w-7xl px-4 py-20 md:py-28">
@@ -170,12 +166,37 @@ function Home() {
               View all <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             {featured.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+              All products
+            </p>
+            <h2 className="text-2xl font-bold md:text-3xl">Browse the full catalogue</h2>
+          </div>
+          <Link
+            to="/shop"
+            className="shrink-0 text-sm font-semibold text-primary hover:underline"
+          >
+            Shop all <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {data.products.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+        {data.products.length === 0 && (
+          <p className="py-20 text-center text-muted-foreground">No products available.</p>
+        )}
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pt-16 md:pt-20">

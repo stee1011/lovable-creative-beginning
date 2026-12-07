@@ -102,6 +102,14 @@ function useDemoState() {
     setData((current) => ({ ...snapshot, cart: current.cart }));
     return snapshot;
   }, []);
+  const loadPublicCatalog = useCallback(async () => {
+    const catalog = await bootstrapApi.loadCatalog();
+    setCategories(catalog.categories);
+    setData((current) => ({
+      ...current,
+      products: catalog.products.map((product) => ({ ...product, cost: 0, reorderLevel: 0 })),
+    }));
+  }, []);
 
   useEffect(() => {
     if (USE_MOCKS) {
@@ -115,19 +123,29 @@ function useDemoState() {
       return;
     }
     if (!localStorage.getItem("nyundo.token")) {
-      setData(initial());
-      setLoaded(true);
+      void loadPublicCatalog()
+        .catch((error: unknown) =>
+          toast.error("Could not load the product catalogue", { description: errorText(error) }),
+        )
+        .finally(() => setLoaded(true));
       return;
     }
     void loadServerData()
       .catch((error: unknown) => {
-        localStorage.removeItem("nyundo.token");
-        localStorage.removeItem("nyundo.refresh");
-        setData(initial());
+        if (errorText(error).startsWith("API 401:")) {
+          localStorage.removeItem("nyundo.token");
+          localStorage.removeItem("nyundo.refresh");
+          setData(initial());
+          void loadPublicCatalog().catch((catalogError: unknown) =>
+            toast.error("Could not load the product catalogue", {
+              description: errorText(catalogError),
+            }),
+          );
+        }
         toast.error("Could not load HMS data", { description: errorText(error) });
       })
       .finally(() => setLoaded(true));
-  }, [loadServerData]);
+  }, [loadPublicCatalog, loadServerData]);
 
   useEffect(() => {
     if (loaded && USE_MOCKS) localStorage.setItem(KEY, JSON.stringify(data));
@@ -197,6 +215,11 @@ function useDemoState() {
       localStorage.removeItem("nyundo.refresh");
       setCategories([]);
       setData(initial());
+      if (!USE_MOCKS) {
+        void loadPublicCatalog().catch((error: unknown) =>
+          toast.error("Could not load the product catalogue", { description: errorText(error) }),
+        );
+      }
     },
     reset: () => {
       if (USE_MOCKS) {
@@ -231,13 +254,15 @@ function useDemoState() {
       phone: string;
       address: string;
       payment: Order["payment"];
+      deliveryFee: number;
     }): Order => {
+      const { deliveryFee, ...orderInfo } = info;
       const order: Order = {
         id: makeId("ORD"),
         date: nowIso(),
-        ...info,
+        ...orderInfo,
         items: data.cart,
-        total: totals(data.cart).gross + 1500,
+        total: totals(data.cart).gross + deliveryFee,
         status: "Pending",
       };
       persist("/orders", "POST", order);

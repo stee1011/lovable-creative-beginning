@@ -15,4 +15,15 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      // Allow the ngrok tunnel (used for M-Pesa Daraja callbacks) to reach the dev server.
+      allowedHosts: [".ngrok-free.dev", ".ngrok-free.app", ".ngrok.app", ".ngrok.io"],
+      // ngrok tunnels to this dev server (8080); forward API calls (incl. the M-Pesa
+      // callback from Safaricom) to the Django backend.
+      proxy: {
+        "/api/v1": { target: "http://127.0.0.1:8000", changeOrigin: true },
+      },
+    },
+  },
 });

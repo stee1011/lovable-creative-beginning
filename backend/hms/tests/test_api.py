@@ -67,6 +67,15 @@ class HmsApiTests(TestCase):
         self.assertEqual(response.data["products"][0]["id"], self.product.id)
         self.assertEqual(response.data["categories"][0]["id"], self.category.id)
 
+    def test_public_catalog_is_available_without_exposing_product_cost(self):
+        response = self.client.get("/api/v1/catalog")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["products"][0]["id"], self.product.id)
+        self.assertEqual(response.data["categories"][0]["id"], self.category.id)
+        self.assertNotIn("cost", response.data["products"][0])
+        self.assertNotIn("reorderLevel", response.data["products"][0])
+
     def test_sale_decrements_stock_and_rejects_overselling(self):
         self.client.force_authenticate(self.user)
         sale = {

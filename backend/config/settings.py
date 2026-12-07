@@ -80,6 +80,9 @@ CORS_ALLOWED_ORIGINS = [
     if origin
 ]
 
+# Allow all cross-origin origins (open CORS for development / frontend integration)
+CORS_ALLOW_ALL_ORIGINS = True
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
@@ -99,3 +102,14 @@ SIMPLE_JWT = {
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
 }
+
+# ---------------------------------------------------------------------------
+# M-Pesa Daraja (Safari.com) — sandbox by default
+# Get credentials at https://developer.safaricom.co.ke
+# ---------------------------------------------------------------------------
+MPESA_CONSUMER_KEY = os.environ.get("MPESA_CONSUMER_KEY", "")
+MPESA_CONSUMER_SECRET = os.environ.get("MPESA_CONSUMER_SECRET", "")
+MPESA_PASSKEY = os.environ.get("MPESA_PASSKEY", "")
+MPESA_SHORTCODE = os.environ.get("MPESA_SHORTCODE", "")
+MPESA_BASE_URL = os.environ.get("MPESA_BASE_URL", "https://sandbox.safaricom.co.ke")
+MPESA_CALLBACK_URL = os.environ.get("MPESA_CALLBACK_URL", "")
