@@ -82,6 +82,14 @@ On Windows, run the same commands in PowerShell or Command Prompt. Keep this ter
 Open **http://127.0.0.1:8080** in your browser. The frontend proxies API requests to the Django
 server on port 8000, so no separate frontend API URL configuration is needed.
 
+If `npm install` fails with a TLS/certificate error on Windows, try this in PowerShell and then
+retry the install:
+
+```powershell
+$env:NODE_OPTIONS = "--use-system-ca"
+npm install
+```
+
 To stop either development server, press `Ctrl+C` in its terminal.
 
 ## Demo sign-in
